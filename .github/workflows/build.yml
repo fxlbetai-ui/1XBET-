@@ -54,10 +54,10 @@ jobs:
           cat > app/build.gradle <<'EOF'
           plugins { id 'com.android.application' version '8.5.2' }
           android {
-              namespace 'com.my.bubble'
+              namespace 'prod.app_tk999bdtf1.com'
               compileSdk 34
               defaultConfig {
-                  applicationId 'com.my.bubble'
+                  applicationId 'prod.app_tk999bdtf1.com'
                   minSdk 26
                   targetSdk 34
                   versionCode __VERSION__
