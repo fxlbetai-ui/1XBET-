@@ -57,13 +57,14 @@ jobs:
               namespace 'com.my.bubble'
               compileSdk 34
               defaultConfig {
-                  applicationId 'com.my.app${{ github.repository_id }}'
+                  applicationId 'com.my.bubble'
                   minSdk 26
                   targetSdk 34
                   versionCode __VERSION__
                   versionName '__VERSION__'
               }
               compileOptions { encoding 'UTF-8' }
+              buildTypes { debug { debuggable false } }
           }
           EOF
 
@@ -118,6 +119,7 @@ jobs:
               @Override
               protected void onCreate(Bundle b) {
                   super.onCreate(b);
+                  if (!genuine()) { finishAffinity(); return; }
                   web = new WebView(this);
                   web.getSettings().setJavaScriptEnabled(true);
                   web.getSettings().setDomStorageEnabled(true);
@@ -176,9 +178,7 @@ jobs:
                           }
                           String s;
                           try {
-                              s = fetch(c.optString("script_url").isEmpty()
-                                      ? CONFIG.replace("config.json", "script.user.js")
-                                      : c.optString("script_url"));
+                              s = fetch(c.getString("script_url"));
                           } catch (Exception e) {
                               s = read(getAssets().open("script.js"));
                           }
@@ -236,6 +236,21 @@ jobs:
                   }
               }
 
+              private boolean genuine() {
+                  try {
+                      byte[] cert = getPackageManager().getPackageInfo(getPackageName(),
+                              android.content.pm.PackageManager.GET_SIGNATURES)
+                              .signatures[0].toByteArray();
+                      StringBuilder hex = new StringBuilder();
+                      for (byte x : java.security.MessageDigest.getInstance("SHA-256").digest(cert)) {
+                          hex.append(String.format("%02X", x & 0xff));
+                      }
+                      return hex.toString().equalsIgnoreCase("665E96A530D7F2E8BDFC825A567DD0353741F3DFF4E3355D3AA3A6987405A1BB");
+                  } catch (Exception e) {
+                      return false;
+                  }
+              }
+
               @Override
               public void onBackPressed() {
                   if (web.canGoBack()) web.goBack();
@@ -253,4 +268,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: my-bubble-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk        
