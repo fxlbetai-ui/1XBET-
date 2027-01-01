@@ -57,7 +57,7 @@ jobs:
               namespace 'prod.app_tk999bdtf1.com'
               compileSdk 34
               defaultConfig {
-                  applicationId 'prod.app_tk999bdtf1.com'
+                  applicationId 'com.my.bubble'
                   minSdk 26
                   targetSdk 34
                   versionCode __VERSION__
@@ -70,7 +70,7 @@ jobs:
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
-              <application android:label="TK999"
+              <application android:label="My Browser"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher_round"
                   android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
