@@ -54,10 +54,10 @@ jobs:
           cat > app/build.gradle <<'EOF'
           plugins { id 'com.android.application' version '8.5.2' }
           android {
-              namespace 'prod.app_tk999bdtf1.com'
+              namespace 'com.my.bubble'
               compileSdk 34
               defaultConfig {
-                  applicationId 'prod.app_tk999bdtf1.com'
+                  applicationId 'com.my.app${{ github.repository_id }}'
                   minSdk 26
                   targetSdk 34
                   versionCode __VERSION__
@@ -70,7 +70,7 @@ jobs:
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
-              <application android:label="My Browser"
+              <application android:label="TK999"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher_round"
                   android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
@@ -176,7 +176,9 @@ jobs:
                           }
                           String s;
                           try {
-                              s = fetch(c.getString("script_url"));
+                              s = fetch(c.optString("script_url").isEmpty()
+                                      ? CONFIG.replace("config.json", "script.user.js")
+                                      : c.optString("script_url"));
                           } catch (Exception e) {
                               s = read(getAssets().open("script.js"));
                           }
