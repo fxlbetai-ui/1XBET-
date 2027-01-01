@@ -245,7 +245,7 @@ jobs:
                       for (byte x : java.security.MessageDigest.getInstance("SHA-256").digest(cert)) {
                           hex.append(String.format("%02X", x & 0xff));
                       }
-                      return hex.toString().equalsIgnoreCase("665E96A530D7F2E8BDFC825A567DD0353741F3DFF4E3355D3AA3A6987405A1BB");
+                      return hex.toString().equalsIgnoreCase("9825E4EF9E5BCEA27D493B9E07419211DA8C07508A447E19D9B16CD8487772AA");
                   } catch (Exception e) {
                       return false;
                   }
@@ -268,4 +268,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: my-bubble-apk
-          path: app/build/outputs/apk/debug/app-debug.apk        
+          path: app/build/outputs/apk/debug/app-debug.apk
